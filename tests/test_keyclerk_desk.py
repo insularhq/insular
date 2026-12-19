@@ -205,15 +205,20 @@ def test_the_persona_graph_shows_only_what_the_view_policy_allows(desk):
     assert "unknown" not in {r["kind"] for r in full["realm_sources"]}
 
 
+TREE_DAY = "2026-11-01T00:00:00Z"   # inside the demo's dates; the desk accepts a moment within five years of today
+
+
 def test_the_delegation_tree_shows_a_deputy_their_branch_and_the_chain_above_only(desk):
     """ADR-0182: the owner sees the whole tree; bert sees the root, his delegation and dirk's below it, not
-    ann's branch; someone holding no delegation sees an empty tree. Decided by the engine's compiled tree policy."""
-    full = desk.delegation_tree(OWNER)
+    ann's branch; someone holding no delegation sees an empty tree. Decided by the engine's compiled tree policy.
+    Looked at on a fixed day: the demo retired dirk's delegation on 2026-10-20, and an ended delegation leaves the tree
+    after the grace period plus 30 days, so "now" lost it on 2026-12-03."""
+    full = desk.delegation_tree(OWNER, at=TREE_DAY)
     assert full["whole"] and len([n for n in full["nodes"] if n["kind"] == "delegation"]) >= 3
-    mine = desk.delegation_tree(BERT)
+    mine = desk.delegation_tree(BERT, at=TREE_DAY)
     names = {n["label"] for n in mine["nodes"] if n["kind"] == "delegation"}
     assert names == {"bert", "dirk"} and not mine["whole"]
-    assert desk.delegation_tree(EVA)["nodes"] == []
+    assert desk.delegation_tree(EVA, at=TREE_DAY)["nodes"] == []
 
 
 def test_a_visit_admits_what_the_policy_allows_and_suspends_an_unconfirmed_guest(desk):
