@@ -15,3 +15,8 @@ updates:
     groups:
       python-tools:
         patterns: ["*"]
+    # libosdp 4 replaced its dictionary events with typed objects, which the pinned KeyClerk release does not read yet.
+    # Lift this hold when the KeyClerk release pinned here has the port (keyclerk/keyclerk#87).
+    ignore:
+      - dependency-name: libosdp
+        versions: [">=4"]
