@@ -192,8 +192,9 @@ def test_a_second_key_needs_standing_and_enforcing_it_changes_nothing_here(tmp_p
 
 def test_the_persona_graph_shows_only_what_the_view_policy_allows(desk):
     """ADR-0182: a manager sees a member of their groups without accounts and only their part; a stranger is
-    refused, and an unknown person answers the same; the realm's identity sources are named for a viewer."""
-    g = desk.person_graph(BERT, "idp:55bb-eva")
+    refused, and an unknown person answers the same; the realm's identity sources are named for a viewer.
+    Asked at TREE_DAY: eva's membership under bert's delegation ends on 2026-12-31."""
+    g = desk.person_graph(BERT, "idp:55bb-eva", TREE_DAY)
     assert "account" not in {n["kind"] for n in g["nodes"]} and "hidden" not in g      # never a count of what you may not see (engine 0.16.2)
     with pytest.raises(PermissionError):
         desk.person_graph(W("idp:44aa-dirk"), "idp:7c1f-ann")
