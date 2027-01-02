@@ -4,4 +4,4 @@ jsonschema==4.26.0
 cryptography==51.0.1
 libosdp==3.2.12   # OSDP control panel for the physical-access tests; wheels for Windows and Linux
 # hash-locking (pip --require-hashes) for the Linux CI platform: work order
-hypothesis==6.177.3   # stateful property tests of the access lifecycle; MPL-2.0, test only
+hypothesis==6.179.0   # stateful property tests of the access lifecycle; MPL-2.0, test only
